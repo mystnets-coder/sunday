@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect x="0" y="0" width="512" height="512" rx="112.64" fill="#1E2A32"/>
+<path d="M153.6,266.24 A102.4,102.4 0 0 1 358.40000000000003,266.24 Z" fill="#F4A340"/>
+<line x1="140.71" y1="199.68" x2="109.68" y2="181.76" stroke="#F4A340" stroke-width="23.04" stroke-linecap="round"/>
+<line x1="189.44" y1="150.95" x2="171.52" y2="119.92" stroke="#F4A340" stroke-width="23.04" stroke-linecap="round"/>
+<line x1="256.00" y1="133.12" x2="256.00" y2="97.28" stroke="#F4A340" stroke-width="23.04" stroke-linecap="round"/>
+<line x1="322.56" y1="150.95" x2="340.48" y2="119.92" stroke="#F4A340" stroke-width="23.04" stroke-linecap="round"/>
+<line x1="371.29" y1="199.68" x2="402.32" y2="181.76" stroke="#F4A340" stroke-width="23.04" stroke-linecap="round"/>
+<line x1="102.4" y1="266.24" x2="409.6" y2="266.24" stroke="#FBF5EA" stroke-width="25.6" stroke-linecap="round"/>
+<path d="M107.52,337.92 l17.92,17.92 l33.28,-35.84" fill="none" stroke="#F4A340" stroke-width="20.48" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="194.56" y1="337.92" x2="409.6" y2="337.92" stroke="#FBF5EA" stroke-width="20.48" stroke-linecap="round" opacity="1"/>
+<circle cx="128.0" cy="404.48" r="13.312000000000001" fill="#FBF5EA" opacity="0.55"/>
+<line x1="194.56" y1="404.48" x2="337.92" y2="404.48" stroke="#FBF5EA" stroke-width="20.48" stroke-linecap="round" opacity="0.55"/></svg>
