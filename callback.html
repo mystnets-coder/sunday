@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Signed in – Sunday Admin</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+  #addr { width: 100%; font: inherit; font-size: .9rem; padding: .7em .8em; border: 1px solid #d8d2c4; border-radius: 8px; background: #fff; }
+  .copy { margin-top: .8em; font: inherit; font-weight: 600; padding: .6em 1.2em; border: 0; border-radius: 999px; background: #1f2a24; color: #fff; cursor: pointer; }
+  .err { color: #a33; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="mark.svg" alt=""><a class="name" href="./">Sunday Admin</a><nav aria-label="Site"><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></header>
+<main class="wrap">
+<h1 id="head">Almost done</h1>
+<p id="lead">You signed in to connect an account to the Sunday Admin app. Copy this address and paste it into Sunday Admin to finish.</p>
+<p lang="sv" class="muted" id="lead-sv">Kopiera adressen och klistra in den i Sunday Admin för att slutföra kopplingen.</p>
+<input id="addr" readonly aria-label="Address to paste into Sunday Admin">
+<button class="copy" id="copy" type="button">Copy address</button>
+<p class="muted">This page only shows the address. Nothing is saved or sent anywhere from here.</p>
+</main>
+<footer><div class="wrap"><span>© 2026 Sunday Admin</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="mailto:sundayadminn@gmail.com">sundayadminn@gmail.com</a></div></footer>
+<script>
+  const q = new URLSearchParams(location.search);
+  const addr = document.getElementById("addr");
+  addr.value = location.href;
+  if (q.get("error")) {
+    document.getElementById("head").textContent = "Not connected";
+    const lead = document.getElementById("lead");
+    lead.className = "err";
+    lead.textContent = "The sign-in was cancelled or refused (" + q.get("error") + "). Go back to Sunday Admin and try again.";
+    document.getElementById("lead-sv").textContent = "Inloggningen avbröts eller nekades. Gå tillbaka till Sunday Admin och försök igen.";
+  } else if (!q.get("code")) {
+    document.getElementById("head").textContent = "Nothing to finish";
+    document.getElementById("lead").textContent = "This page is where Sunday Admin's sign-in comes back to. Start the sign-in from the app.";
+    document.getElementById("lead-sv").textContent = "Starta inloggningen från Sunday Admin.";
+    addr.hidden = true;
+    document.getElementById("copy").hidden = true;
+  }
+  document.getElementById("copy").addEventListener("click", async (e) => {
+    addr.select();
+    try { await navigator.clipboard.writeText(addr.value); } catch { document.execCommand("copy"); }
+    e.currentTarget.textContent = "Copied – paste it in Sunday Admin";
+  });
+</script>
+</body>
+</html>
